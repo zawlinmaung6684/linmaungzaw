@@ -1,0 +1,20 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies
+node_modules/
+
+# Editor & IDE caches
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp & logs
+*.log
+*.tmp
+
+# Local archived baseline
+archive/

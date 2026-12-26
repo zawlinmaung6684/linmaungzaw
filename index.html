@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lin Maung Zaw — Sentinel-1 Portfolio</title>
+  <meta name="description" content="Interactive 3D Sentinel-1 Earth observation portfolio by Lin Maung Zaw, featuring satellite remote sensing research, thesis work, and geospatial machine learning." />
+  <meta name="theme-color" content="#05080e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lin Maung Zaw — Sentinel-1 Portfolio" />
+  <meta property="og:description" content="Interactive 3D Sentinel-1 spacecraft exploring Earth observation, SAR remote sensing, and disaster mapping research." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Lin Maung Zaw — Sentinel-1 Portfolio" />
+  <meta name="twitter:description" content="Interactive 3D Sentinel-1 spacecraft exploring Earth observation, SAR remote sensing, and disaster mapping research." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305080e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d4a853' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23d4a853'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="pins-layer"></div>
+  <div id="hover-tag"></div>
+  <div id="active-pin" class="active-pin" aria-hidden="true"></div>
+  <div id="error-banner"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>LIN MAUNG ZAW</h1>
+      <p>You're looking at Lin's Sentinel-1. Click any subsystem to explore.</p>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn" id="btn-orbit">ORBIT</button>
+      <button class="pill-btn" id="btn-about-s1" aria-expanded="false" aria-controls="about-s1-card">ABOUT S1</button>
+      <button class="pill-btn" id="btn-index">INDEX</button>
+    </div>
+  </header>
+
+  <div id="index-menu">
+    <div id="index-list"></div>
+    <div class="index-divider"></div>
+    <div class="index-toggles">
+      <button class="pill-btn" id="btn-pins">3D PINS</button>
+      <button class="pill-btn" id="btn-xray">X-RAY</button>
+    </div>
+  </div>
+
+  <section id="about-s1-card" class="s1-card" role="dialog" aria-label="About Copernicus Sentinel-1" aria-hidden="true">
+    <div class="s1-card-head">
+      <h2>COPERNICUS SENTINEL-1</h2>
+      <button class="s1-close" id="btn-close-about-s1" aria-label="Close Sentinel-1 reference card">×</button>
+    </div>
+    <p class="s1-intro">Sentinel-1 is a European radar satellite mission that watches Earth day and night, even through thick clouds and storms. Instead of taking regular photos like a camera, it bounces microwave pulses off the ground and reads the echoes to map floods, earthquakes, ice sheets, forests, and city changes.</p>
+    <dl class="s1-facts">
+      <dt>Operator</dt>
+      <dd>ESA / EU Copernicus</dd>
+      <dt>Main Sensor</dt>
+      <dd>C-band SAR (12.3 m antenna)</dd>
+      <dt>Orbit</dt>
+      <dd>~693 km · ~99 min/orbit</dd>
+      <dt>Superpower</dt>
+      <dd>All-weather, 24/7 imaging</dd>
+      <dt>Revisit</dt>
+      <dd>6 days (two-satellite pair)</dd>
+    </dl>
+    <p class="s1-footer">Click any part of the 3D model to inspect how this portfolio maps to the spacecraft.</p>
+  </section>
+
+  <div class="hero-cta" id="hero-cta">
+    <button class="explore-btn" id="btn-explore">Explore Spacecraft</button>
+  </div>
+
+  <div class="explode-bar" id="explode-bar">
+    <span class="explode-label">ASSEMBLED</span>
+    <input type="range" id="explode-slider" class="explode-slider" min="0" max="1" step="0.001" value="0" aria-label="Assemble or disassemble spacecraft" />
+    <span class="explode-label">EXPLODED</span>
+    <span class="explode-pct" id="explode-pct">0%</span>
+  </div>
+
+  <nav class="dock" id="dock"></nav>
+
+  <div class="telemetry-bar" id="telemetry-bar" aria-hidden="true">
+    <span class="telem-item"><span class="telem-k">ALT</span> ~693 km</span>
+    <span class="telem-item"><span class="telem-k">VEL</span> ~7.5 km/s</span>
+    <span class="telem-item"><span class="telem-k">SWATH</span> 250 km</span>
+    <span class="telem-item"><span class="telem-k">LAT</span> <span id="telem-lat">00.0° N</span></span>
+    <span class="telem-item"><span class="telem-k">LON</span> <span id="telem-lon">000.0° E</span></span>
+  </div>
+
+  <aside id="dossier" aria-hidden="true">
+    <button class="dossier-close" id="btn-close-dossier">ESC ×</button>
+    <div id="dossier-content"></div>
+  </aside>
+
+  <script>
+    function showError(msg) {
+      const b = document.getElementById('error-banner');
+      if (b) { b.style.display = 'flex'; b.textContent = msg; }
+    }
+    window.addEventListener('error', (e) => showError('3D scene error: ' + (e.message || 'Check console')));
+    window.addEventListener('unhandledrejection', (e) => showError('Module load error: ' + (e.reason?.message || 'Serve this file over localhost (e.g. npx serve) and check network access.')));
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
