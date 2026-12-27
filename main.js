@@ -122,9 +122,13 @@ function renderDossier(sec) {
     }
     if (b.list) inner += `<ul>${b.list.map((i) => `<li>${i}</li>`).join('')}</ul>`;
     if (b.milestones) {
-      inner += `<div class="milestone-list">${b.milestones.map((m) =>
-        `<div class="milestone-item"><div class="milestone-head">${m.heading}</div><p>${m.body}</p></div>`
-      ).join('')}</div>`;
+      inner += `<div class="milestone-list">${b.milestones.map((m) => {
+        const dashIdx = m.heading.indexOf(' — ');
+        const headHtml = dashIdx > -1
+          ? `<span class="milestone-year">${m.heading.slice(0, dashIdx)}</span>${m.heading.slice(dashIdx)}`
+          : m.heading;
+        return `<div class="milestone-item"><div class="milestone-head">${headHtml}</div><p>${m.body}</p></div>`;
+      }).join('')}</div>`;
     }
     if (b.tags) inner += `<div class="tag-row">${b.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>`;
     if (b.email) {
@@ -140,8 +144,8 @@ function renderDossier(sec) {
     return `<div class="dossier-block">${inner}</div>`;
   }).join('');
 
+  document.getElementById('dossier-meta').textContent = `${sec.code} — ${sec.part}`;
   content.innerHTML = `
-    <div class="dossier-meta">${sec.code} / ${sec.part}</div>
     <h2 class="dossier-title">${sec.title}</h2>
     <p class="dossier-subtitle">${sec.subtitle}</p>
     ${blocksHtml}

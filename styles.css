@@ -1,14 +1,34 @@
 :root {
   --bg: #05080e;
-  --panel-bg: rgba(10, 14, 22, 0.80);
-  --panel-border: rgba(255, 255, 255, 0.09);
-  --text: #e8ecf2;
-  --muted: #8b95a7;
-  --accent: #d4a853;
-  --accent-soft: rgba(212, 168, 83, 0.14);
-  --track-rest: rgba(255, 255, 255, 0.16);
+  --surface: rgba(11, 13, 17, 0.92);
+  --surface-strong: rgba(11, 13, 17, 0.96);
+  --surface-soft: rgba(11, 13, 17, 0.86);
+  --border: rgba(214, 199, 172, 0.14);
+  --border-hover: rgba(214, 199, 172, 0.30);
+  --text: #f2ede4;
+  --text-body: #d4d0c8;
+  --muted: #a8a298;
+  --taupe: #8a857c;
+  --accent: #c49a52;
+  --accent-hover: #d8b26e;
+  --accent-soft: rgba(196, 154, 82, 0.12);
+  --accent-border: rgba(196, 154, 82, 0.55);
+  --track-rest: rgba(214, 199, 172, 0.18);
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  /* Editorial Monograph dossier & panel aliases */
+  --panel-bg: var(--surface);
+  --panel-border: var(--border);
+  --dossier-bg: var(--surface-strong);
+  --dossier-border: var(--border);
+  --dossier-title: var(--text);
+  --dossier-lead: var(--muted);
+  --dossier-body: var(--text-body);
+  --dossier-heading: var(--taupe);
+  --dossier-accent: var(--accent);
+  --dossier-accent-hover: var(--accent-hover);
+  --dossier-accent-wash: var(--accent-soft);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,12 +58,12 @@ canvas { display: block; width: 100%; height: 100%; }
   z-index: 99;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 8, 14, 0.94);
+  background: var(--surface-strong);
   padding: 24px;
   text-align: center;
   font-family: var(--mono);
   font-size: 12px;
-  color: #f3c46b;
+  color: var(--accent-hover);
   line-height: 1.6;
 }
 
@@ -62,7 +82,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .brand {
   pointer-events: auto;
   text-align: left;
-  text-shadow: 0 1px 10px rgba(5, 8, 14, 0.85), 0 1px 3px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 12px rgba(5, 8, 14, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 .brand h1 {
   font-size: 14px;
@@ -92,18 +112,18 @@ canvas { display: block; width: 100%; height: 100%; }
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text);
-  background: rgba(10, 14, 22, 0.58);
-  border: 1px solid var(--panel-border);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
   backdrop-filter: blur(12px);
   padding: 7px 12px;
   border-radius: 999px;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
-.pill-btn:hover { border-color: rgba(255, 255, 255, 0.26); }
+.pill-btn:hover { border-color: var(--border-hover); }
 .pill-btn.active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-hover);
   background: var(--accent-soft);
 }
 
@@ -131,15 +151,19 @@ canvas { display: block; width: 100%; height: 100%; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text);
-  background: rgba(10, 14, 22, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--surface);
+  border: 1px solid var(--border-hover);
   backdrop-filter: blur(14px);
   padding: 11px 22px;
   border-radius: 999px;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
-.explore-btn:hover { border-color: var(--accent); color: var(--accent); }
+.explore-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+}
 
 /* Assemble / Disassemble Slider Bar */
 .explode-bar {
@@ -152,8 +176,8 @@ canvas { display: block; width: 100%; height: 100%; }
   align-items: center;
   gap: 12px;
   padding: 7px 14px;
-  background: rgba(10, 14, 22, 0.72);
-  border: 1px solid var(--panel-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
   backdrop-filter: blur(16px);
   border-radius: 999px;
   opacity: 0;
@@ -210,15 +234,16 @@ canvas { display: block; width: 100%; height: 100%; }
   height: 11px;
   border-radius: 50%;
   background: var(--accent);
-  border: 1px solid rgba(255, 240, 200, 0.65);
+  border: 1px solid rgba(242, 237, 228, 0.55);
   margin-top: -4.5px;
-  box-shadow: 0 0 8px rgba(212, 168, 83, 0.45);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 0 8px rgba(196, 154, 82, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .explode-slider:hover::-webkit-slider-thumb,
 .explode-slider:active::-webkit-slider-thumb {
   transform: scale(1.2);
-  box-shadow: 0 0 12px rgba(212, 168, 83, 0.72);
+  background: var(--accent-hover);
+  box-shadow: 0 0 12px rgba(216, 178, 110, 0.55);
 }
 .explode-slider::-moz-range-track {
   height: 2px;
@@ -234,14 +259,15 @@ canvas { display: block; width: 100%; height: 100%; }
   height: 11px;
   border-radius: 50%;
   background: var(--accent);
-  border: 1px solid rgba(255, 240, 200, 0.65);
-  box-shadow: 0 0 8px rgba(212, 168, 83, 0.45);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid rgba(242, 237, 228, 0.55);
+  box-shadow: 0 0 8px rgba(196, 154, 82, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .explode-slider:hover::-moz-range-thumb,
 .explode-slider:active::-moz-range-thumb {
   transform: scale(1.2);
-  box-shadow: 0 0 12px rgba(212, 168, 83, 0.72);
+  background: var(--accent-hover);
+  box-shadow: 0 0 12px rgba(216, 178, 110, 0.55);
 }
 
 /* Bottom Dock */
@@ -255,8 +281,8 @@ canvas { display: block; width: 100%; height: 100%; }
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: rgba(10, 14, 22, 0.72);
-  border: 1px solid var(--panel-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
   backdrop-filter: blur(16px);
   border-radius: 999px;
   opacity: 0;
@@ -286,8 +312,8 @@ canvas { display: block; width: 100%; height: 100%; }
   flex-wrap: nowrap;
   gap: 16px;
   padding: 8px 18px;
-  background: rgba(10, 14, 22, 0.72);
-  border: 1px solid var(--panel-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
   backdrop-filter: blur(16px);
   border-radius: 999px;
   font-family: var(--mono);
@@ -397,8 +423,8 @@ body.orbit-mode #hover-tag {
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text);
-  background: rgba(10, 14, 22, 0.88);
-  border: 1px solid var(--accent);
+  background: var(--surface-strong);
+  border: 1px solid var(--accent-border);
   padding: 5px 10px;
   border-radius: 6px;
   opacity: 0;
@@ -417,8 +443,8 @@ body.orbit-mode #hover-tag {
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text);
-  background: rgba(10, 14, 22, 0.86);
-  border: 1px solid rgba(212, 168, 83, 0.65);
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
   backdrop-filter: blur(14px);
   padding: 5px 11px;
   border-radius: 999px;
@@ -450,8 +476,8 @@ body.orbit-mode #hover-tag {
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text);
-  background: rgba(10, 14, 22, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-hover);
   padding: 4px 9px;
   border-radius: 999px;
   cursor: pointer;
@@ -467,8 +493,8 @@ body.orbit-mode #hover-tag {
   left: auto;
   z-index: 40;
   width: 260px;
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
   backdrop-filter: blur(18px);
   border-radius: 10px;
   padding: 12px;
@@ -488,10 +514,11 @@ body.orbit-mode #hover-tag {
   cursor: pointer;
   font-size: 12px;
   text-align: left;
+  transition: background 0.15s ease;
 }
-.index-row:hover { background: rgba(255, 255, 255, 0.05); }
-.index-row .index-part { font-family: var(--mono); color: var(--muted); font-size: 10px; }
-.index-divider { height: 1px; background: var(--panel-border); margin: 8px 0; }
+.index-row:hover { background: var(--accent-soft); }
+.index-row .index-part { font-family: var(--mono); color: var(--taupe); font-size: 10px; }
+.index-divider { height: 1px; background: var(--border); margin: 8px 0; }
 .index-toggles { display: flex; gap: 6px; padding: 2px 4px; }
 .index-toggles .pill-btn { flex: 1; text-align: center; padding: 6px 8px; }
 
@@ -502,8 +529,8 @@ body.orbit-mode #hover-tag {
   right: 28px;
   z-index: 42;
   width: min(370px, calc(100vw - 36px));
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-border);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
   backdrop-filter: blur(18px);
   border-radius: 12px;
   padding: 18px 20px;
@@ -530,9 +557,9 @@ body.orbit-mode #hover-tag {
   font-family: var(--mono);
   font-size: 15px;
   line-height: 1;
-  color: var(--muted);
+  color: var(--taupe);
   background: transparent;
-  border: 1px solid var(--panel-border);
+  border: 1px solid var(--border);
   width: 24px;
   height: 24px;
   border-radius: 999px;
@@ -541,14 +568,18 @@ body.orbit-mode #hover-tag {
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
-.s1-close:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.28); }
+.s1-close:hover {
+  color: var(--accent-hover);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 .s1-intro {
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1.58;
-  color: #d6dce6;
+  color: var(--text-body);
   margin-bottom: 14px;
 }
 .s1-facts {
@@ -556,7 +587,7 @@ body.orbit-mode #hover-tag {
   grid-template-columns: auto 1fr;
   gap: 6px 14px;
   padding-top: 12px;
-  border-top: 1px solid var(--panel-border);
+  border-top: 1px solid var(--border);
   align-items: baseline;
 }
 .s1-facts dt {
@@ -564,7 +595,7 @@ body.orbit-mode #hover-tag {
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--taupe);
   white-space: nowrap;
 }
 .s1-facts dd {
@@ -573,7 +604,7 @@ body.orbit-mode #hover-tag {
   color: var(--text);
 }
 .s1-footer {
-  border-top: 1px solid var(--panel-border);
+  border-top: 1px solid var(--border);
   padding-top: 10px;
   margin-top: 13px;
   font-family: var(--mono);
@@ -582,74 +613,113 @@ body.orbit-mode #hover-tag {
   color: var(--muted);
 }
 
-/* Mission Dossier Slide-Over */
+/* Mission Dossier Slide-Over — Editorial Monograph */
 #dossier {
   position: fixed;
   top: 0; right: 0; bottom: 0;
   width: min(520px, 50vw);
   z-index: 35;
-  background: var(--panel-bg);
-  border-left: 1px solid var(--panel-border);
-  backdrop-filter: blur(18px);
-  padding: 36px 38px 90px;
+  background: var(--dossier-bg);
+  border-left: 1px solid var(--dossier-border);
+  backdrop-filter: blur(12px);
+  padding: 46px 48px 104px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 199, 172, 0.22) transparent;
   transform: translateX(100%);
   transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
-#dossier.open { transform: translateX(0); }
-.dossier-close {
-  position: sticky;
-  top: 0;
-  float: right;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  background: rgba(10, 14, 22, 0.85);
-  border: 1px solid var(--panel-border);
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
+#dossier::-webkit-scrollbar {
+  width: 5px;
 }
-.dossier-close:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.28); }
+#dossier::-webkit-scrollbar-track {
+  background: transparent;
+}
+#dossier::-webkit-scrollbar-thumb {
+  background: rgba(214, 199, 172, 0.20);
+  border-radius: 999px;
+}
+#dossier::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 154, 82, 0.45);
+}
+#dossier ::selection {
+  background: rgba(196, 154, 82, 0.28);
+  color: var(--dossier-title);
+}
+#dossier.open { transform: translateX(0); }
+#dossier-content {
+  max-width: 62ch;
+}
+.dossier-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 62ch;
+  margin-bottom: 14px;
+}
 .dossier-meta {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--dossier-lead);
+}
+.dossier-close {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--dossier-lead);
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+.dossier-close:hover {
+  color: var(--dossier-title);
 }
 .dossier-title {
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--dossier-title);
+  margin-bottom: 11px;
 }
 .dossier-subtitle {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.55;
-  margin-bottom: 26px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--dossier-lead);
+  line-height: 1.6;
+  margin-bottom: 28px;
 }
 .dossier-block {
-  border-top: 1px solid var(--panel-border);
-  padding: 18px 0;
+  border-top: 1px solid var(--dossier-border);
+  padding: 26px 0;
 }
 .dossier-block h3 {
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 10px;
+  color: var(--dossier-heading);
+  margin-bottom: 16px;
 }
 .dossier-block p, .dossier-block li {
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: #d6dce6;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--dossier-body);
 }
 .dossier-block p + p {
-  margin-top: 13px;
+  margin-top: 16px;
 }
 .dossier-block p {
   text-align: justify;
@@ -657,58 +727,73 @@ body.orbit-mode #hover-tag {
   hyphens: auto;
   -webkit-hyphens: auto;
 }
-.dossier-block ul { padding-left: 16px; display: grid; gap: 6px; }
+.dossier-block ul { padding-left: 18px; display: grid; gap: 8px; }
 .milestone-list {
   display: grid;
-  gap: 18px;
+  gap: 24px;
 }
 .milestone-item {
-  padding-left: 12px;
-  border-left: 1px solid var(--panel-border);
+  padding-left: 16px;
+  border-left: 1px solid var(--dossier-border);
 }
 .milestone-head {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text);
-  line-height: 1.45;
-  margin-bottom: 5px;
+  font-family: var(--serif);
+  font-size: 17.5px;
+  font-weight: 400;
+  color: var(--dossier-title);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-bottom: 7px;
 }
-.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.milestone-year {
+  color: var(--dossier-accent);
+  font-variant-numeric: tabular-nums;
+}
+.tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
 .tag {
   font-family: var(--mono);
   font-size: 10.5px;
-  color: var(--text);
-  border: 1px solid var(--panel-border);
-  padding: 4px 9px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.03);
+  letter-spacing: 0.02em;
+  color: var(--dossier-body);
+  border: 1px solid var(--dossier-border);
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: rgba(214, 199, 172, 0.045);
 }
-.action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .action-btn {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 8px 14px;
-  border-radius: 6px;
-  background: transparent;
+  color: var(--dossier-title);
+  border: 1px solid var(--dossier-border);
+  padding: 8px 15px;
+  border-radius: 4px;
+  background: rgba(214, 199, 172, 0.03);
   cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
-.action-btn:hover { border-color: var(--accent); color: var(--accent); }
+.action-btn:hover {
+  border-color: var(--dossier-accent);
+  color: var(--dossier-accent-hover);
+  background: var(--dossier-accent-wash);
+}
 .dossier-email {
   display: inline-block;
   font-family: var(--mono);
   font-size: 11.5px;
-  color: var(--muted);
+  color: var(--dossier-accent);
   text-decoration: none;
-  margin-top: 16px;
+  margin-top: 20px;
   margin-bottom: 4px;
   letter-spacing: 0.01em;
-  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 .dossier-email:hover {
-  color: var(--accent);
+  color: var(--dossier-accent-hover);
+  border-bottom-color: rgba(216, 178, 110, 0.55);
 }
 
 /* Shift bottom controls into open left canvas when dossier is open on desktop */
@@ -737,8 +822,8 @@ body.orbit-mode #hover-tag {
     justify-content: space-between;
     gap: 10px;
     padding: 8px 10px 8px 13px;
-    background: rgba(10, 14, 22, 0.76);
-    border: 1px solid var(--panel-border);
+    background: var(--surface);
+    border: 1px solid var(--border);
     backdrop-filter: blur(14px);
     border-radius: 10px;
     font-family: var(--mono);
@@ -761,7 +846,7 @@ body.orbit-mode #hover-tag {
     line-height: 1;
     color: var(--accent);
     background: transparent;
-    border: 1px solid rgba(212, 168, 83, 0.35);
+    border: 1px solid var(--accent-border);
     width: 22px;
     height: 22px;
     border-radius: 999px;
@@ -770,10 +855,11 @@ body.orbit-mode #hover-tag {
     justify-content: center;
     flex-shrink: 0;
     cursor: pointer;
-    transition: border-color 0.2s ease, background 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   }
   .mobile-hint-close:hover,
   .mobile-hint-close:active {
+    color: var(--accent-hover);
     border-color: var(--accent);
     background: var(--accent-soft);
   }
@@ -839,9 +925,13 @@ body.orbit-mode #hover-tag {
     width: 100%;
     height: 60vh;
     border-left: none;
-    border-top: 1px solid var(--panel-border);
+    border-top: 1px solid var(--dossier-border);
     transform: translateY(100%);
-    padding: 24px 22px 48px;
+    padding: 28px 24px 56px;
   }
+  .dossier-title { font-size: 30px; }
+  .dossier-subtitle { font-size: 14.5px; margin-bottom: 22px; }
+  .dossier-block { padding: 20px 0; }
+  .dossier-block p, .dossier-block li { font-size: 14.5px; line-height: 1.7; }
   #dossier.open { transform: translateY(0); }
 }

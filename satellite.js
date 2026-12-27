@@ -1511,7 +1511,7 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
 
   // Dashed Explosion Axis Guides
   guideMat = new THREE.LineDashedMaterial({
-    color: 0x8b95a7,
+    color: 0x9c968b,
     dashSize: 0.12,
     gapSize: 0.12,
     transparent: true,
@@ -1531,7 +1531,7 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   // Subtle 3D bounding-edge selection frame for the active subsystem
   const boxEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1));
   activeBoxMat = new THREE.LineBasicMaterial({
-    color: 0xd4a853,
+    color: 0xc49a52,
     transparent: true,
     opacity: 0,
     depthTest: false
@@ -1923,7 +1923,7 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   const activeBox3 = new THREE.Box3();
   const activeCenter = new THREE.Vector3();
   const activeSize = new THREE.Vector3();
-  const accentColor = new THREE.Color(0xd4a853);
+  const accentColor = new THREE.Color(0xc49a52);
   const orbitLocalPos = new THREE.Vector3();
   const orbitWorldPos = new THREE.Vector3();
   const orbitBasis = new THREE.Matrix4();
