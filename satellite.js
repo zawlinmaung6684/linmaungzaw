@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const DEFAULT_CAM_POS = new THREE.Vector3(6.2, 2.8, 7.6);
+const DEFAULT_CAM_POS = new THREE.Vector3(7.4, 3.2, 9.2);
 
 const state = {
   explosion: 0,
@@ -274,8 +274,8 @@ function createKaptonMaps(baseHex = '#d49a2a', crinkle = 1.0, seed = 42) {
 
     const rVal = isDarkKapton
       ? Math.round(52 + rand() * 75)
-      : Math.round(207 + rand() * 48); // 0.81..1.0 -> effective roughness 0.26..0.32 at roughness: 0.30
-    rCtx.fillStyle = `rgba(${rVal},${rVal},${rVal},0.42)`;
+      : Math.round(154 + rand() * 101); // wider roughness variation for crinkled Kapton highlights
+    rCtx.fillStyle = `rgba(${rVal},${rVal},${rVal},0.48)`;
     drawPoly(rCtx);
     rCtx.fill();
   }
@@ -364,14 +364,14 @@ function createSolarMaps() {
       const ww = cw - pad * 2;
       const hh = ch - pad * 2;
 
-      // Glossy deep-indigo GaAs wafer with subtle variation
+      // Dark charcoal-blue photovoltaic wafer with subtle variation
       const grad = aCtx.createLinearGradient(x, y, x + ww, y + hh);
       if ((gx + gy) % 2 === 0) {
-        grad.addColorStop(0, '#132654');
-        grad.addColorStop(1, '#0d1a3b');
+        grad.addColorStop(0, '#0f1d38');
+        grad.addColorStop(1, '#0b162b');
       } else {
-        grad.addColorStop(0, '#10214a');
-        grad.addColorStop(1, '#0b1734');
+        grad.addColorStop(0, '#0d1a32');
+        grad.addColorStop(1, '#091224');
       }
       aCtx.fillStyle = grad;
       cellPath(aCtx, x, y, ww, hh);
@@ -449,12 +449,12 @@ function createSarMaps() {
   const bCtx = bump.getContext('2d');
   const rCtx = rough.getContext('2d');
 
-  // Ceramic-coated metallic base (brightened for clear readability in orbital mode)
-  aCtx.fillStyle = '#dfe4ec';
+  // Segmented gold/copper-toned radar waveguide base (distinct from dark solar wings)
+  aCtx.fillStyle = '#cf9240';
   aCtx.fillRect(0, 0, w, h);
   bCtx.fillStyle = '#a8a8a8';
   bCtx.fillRect(0, 0, w, h);
-  rCtx.fillStyle = '#565656';
+  rCtx.fillStyle = '#5e5e5e';
   rCtx.fillRect(0, 0, w, h);
 
   const tiles = 14;
@@ -463,16 +463,16 @@ function createSarMaps() {
   for (let i = 0; i < tiles; i++) {
     const x = i * tw;
 
-    // Subtle tile-to-tile tonal variation
-    const tone = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(40,48,60,0.06)';
+    // Subtle tile-to-tile gold/copper tonal variation
+    const tone = i % 2 === 0 ? 'rgba(255,222,165,0.10)' : 'rgba(110,60,18,0.12)';
     aCtx.fillStyle = tone;
     aCtx.fillRect(x, 0, tw, h);
 
-    // Tile seam border
-    aCtx.strokeStyle = '#6c737d';
+    // Warm bronze tile seam border
+    aCtx.strokeStyle = '#7a4b1e';
     aCtx.lineWidth = 2;
     aCtx.strokeRect(x + 1, 2, tw - 2, h - 4);
-    bCtx.strokeStyle = '#303030';
+    bCtx.strokeStyle = '#2e2e2e';
     bCtx.lineWidth = 2.5;
     bCtx.strokeRect(x + 1, 2, tw - 2, h - 4);
     rCtx.strokeStyle = '#b8b8b8';
@@ -480,9 +480,9 @@ function createSarMaps() {
     rCtx.strokeRect(x + 1, 2, tw - 2, h - 4);
 
     // Inner sub-panel horizontal divider
-    aCtx.fillStyle = '#8b929d';
+    aCtx.fillStyle = '#8a5926';
     aCtx.fillRect(x + 3, h * 0.5 - 1, tw - 6, 2);
-    bCtx.fillStyle = '#404040';
+    bCtx.fillStyle = '#3c3c3c';
     bCtx.fillRect(x + 3, h * 0.5 - 1, tw - 6, 2);
 
     // Corner rivets
@@ -492,7 +492,7 @@ function createSarMaps() {
       [x + 6, h - 8],
       [x + tw - 6, h - 8]
     ].forEach(([rx, ry]) => {
-      aCtx.fillStyle = '#565d66';
+      aCtx.fillStyle = '#5e3c1b';
       aCtx.beginPath();
       aCtx.arc(rx, ry, 1.8, 0, Math.PI * 2);
       aCtx.fill();
@@ -509,10 +509,10 @@ function createSarMaps() {
       for (let col = 0; col < 3; col++) {
         const sx = x + 12 + col * 20;
         // Dark recessed slot
-        aCtx.fillStyle = '#2d323a';
+        aCtx.fillStyle = '#2d2218';
         aCtx.fillRect(sx, sy, 10, 3.2);
-        // Subtle metallic lip below
-        aCtx.fillStyle = 'rgba(255,255,255,0.22)';
+        // Subtle metallic copper lip below
+        aCtx.fillStyle = 'rgba(255,226,170,0.34)';
         aCtx.fillRect(sx, sy + 3.2, 10, 1);
 
         bCtx.fillStyle = '#181818';
@@ -738,7 +738,7 @@ export function focusSubsystem(id) {
   // Target ~48% of the open canvas height and ~72% of the open canvas width
   const distForHeight = halfH / Math.max(0.05, tanHalfFov * openHeightFrac * 0.48);
   const distForWidth = halfW / Math.max(0.05, tanHalfFov * fullAspect * openWidthFrac * 0.72);
-  const dist = THREE.MathUtils.clamp(Math.max(distForHeight, distForWidth) + halfD, 2.6, 23.5);
+  const dist = THREE.MathUtils.clamp(Math.max(distForHeight, distForWidth) + halfD, 2.6, 27.5);
 
   state.camGoalTarget.copy(center);
   state.camGoalPos = center.clone().addScaledVector(camDir, dist);
@@ -809,9 +809,9 @@ function buildRoughnessFromSpecular(image) {
 
 function createSarSwathGeometry() {
   // Side-looking swath fan from 5 C-band SAR panels down-and-sideways to Earth's curved surface
-  const wTop = 2.95;
-  const wBot = 3.85;
-  const yTop = -0.78;
+  const wTop = 3.4;
+  const wBot = 4.35;
+  const yTop = -1.08;
   const zTop = 0.68;
   const yBot = -7.65;
   const zNear = 2.15;
@@ -924,7 +924,7 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   controls.enableZoom = true;
   controls.zoomSpeed = 0.8;
   controls.minDistance = 2.4;
-  controls.maxDistance = 24;
+  controls.maxDistance = 28;
   controls.addEventListener('start', () => {
     state.camGoalPos = null;
   });
@@ -955,10 +955,10 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   sunLight.position.set(10, 7, 8);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
-  sunLight.shadow.camera.left = -7;
-  sunLight.shadow.camera.right = 7;
-  sunLight.shadow.camera.top = 7;
-  sunLight.shadow.camera.bottom = -7;
+  sunLight.shadow.camera.left = -9;
+  sunLight.shadow.camera.right = 9;
+  sunLight.shadow.camera.top = 9;
+  sunLight.shadow.camera.bottom = -9;
   sunLight.shadow.camera.near = 1;
   sunLight.shadow.camera.far = 30;
   sunLight.shadow.bias = -0.0005;
@@ -990,10 +990,10 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   const matGold = new THREE.MeshStandardMaterial({
     map: goldMaps.map,
     bumpMap: goldMaps.bumpMap,
-    bumpScale: 0.055,
+    bumpScale: 0.085,
     roughnessMap: goldMaps.roughnessMap,
-    metalness: 0.9,
-    roughness: 0.30
+    metalness: 0.92,
+    roughness: 0.36
   });
   const matBlack = new THREE.MeshStandardMaterial({
     map: blackMaps.map,
@@ -1016,10 +1016,20 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   const matSar = new THREE.MeshStandardMaterial({
     map: sarMaps.map,
     bumpMap: sarMaps.bumpMap,
-    bumpScale: 0.028,
+    bumpScale: 0.032,
     roughnessMap: sarMaps.roughnessMap,
-    metalness: 0.42,
-    roughness: 0.65
+    metalness: 0.68,
+    roughness: 0.42
+  });
+  const matWhiteStrut = new THREE.MeshStandardMaterial({
+    color: 0xe6ebf2,
+    metalness: 0.25,
+    roughness: 0.48
+  });
+  const matYoke = new THREE.MeshStandardMaterial({
+    color: 0x333a45,
+    metalness: 0.72,
+    roughness: 0.38
   });
   const matMetal = new THREE.MeshStandardMaterial({
     map: alumMaps.map,
@@ -1071,6 +1081,8 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
     matBlack,
     matSolar,
     matSar,
+    matWhiteStrut,
+    matYoke,
     matMetal,
     matTitanium,
     matCfrp,
@@ -1126,34 +1138,34 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
     satRoot.add(group);
   }
 
-  // 01: C-Band SAR Antenna (5 articulated ceramic-metallic waveguide panels + spring hinges)
+  // 01: C-Band SAR Antenna (long flat segmented gold/copper radar array: 5 panels side by side, gold MLI back/top)
   const gSar = new THREE.Group();
-  const sarTilt = 0.38;
-  const sarCenterY = -0.78;
-  const sarCenterZ = 0.65;
+  const sarTilt = 0.34;
+  const sarCenterY = -1.08;
+  const sarCenterZ = 0.66;
   for (let i = -2; i <= 2; i++) {
-    const px = i * 1.22;
+    const px = i * 1.39;
     const panelGroup = new THREE.Group();
     panelGroup.position.set(px, sarCenterY, sarCenterZ);
     panelGroup.rotation.x = sarTilt;
 
-    // Main panel body with waveguide face (-Y nadir) and CFRP backing (+Y)
+    // Main panel body: gold MLI non-radiating top/back (+Y), gold/copper slotted radar face (-Y nadir)
     const panel = new THREE.Mesh(
-      new THREE.BoxGeometry(1.18, 0.068, 0.68),
-      [matMetal, matMetal, matCfrp, matSar, matMetal, matMetal]
+      new THREE.BoxGeometry(1.34, 0.068, 0.72),
+      [matTitanium, matTitanium, matGold, matSar, matSar, matGold]
     );
     panelGroup.add(panel);
 
     // Subtle front/rear brushed aluminum edge rails
-    [-0.34, 0.34].forEach((rz) => {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(1.19, 0.082, 0.025), matMetal);
+    [-0.36, 0.36].forEach((rz) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.082, 0.025), matMetal);
       rail.position.set(0, 0, rz);
       panelGroup.add(rail);
     });
 
-    // Rear CFRP stiffening ribs
-    [-0.28, 0.28].forEach((rx) => {
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.62), matCfrp);
+    // Rear stiffening ribs wrapped in gold/metal to match the bus MLI
+    [-0.32, 0.32].forEach((rx) => {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.66), matMetal);
       rib.position.set(rx, 0.048, 0);
       panelGroup.add(rib);
     });
@@ -1162,24 +1174,21 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
 
     // Mechanical spring hinges between adjacent panels
     if (i < 2) {
-      const hx = px + 0.61;
-      [-0.21, 0.21].forEach((hz) => {
+      const hx = px + 0.695;
+      [-0.22, 0.22].forEach((hz) => {
         const hingeGroup = new THREE.Group();
         hingeGroup.position.set(hx, sarCenterY, sarCenterZ);
         hingeGroup.rotation.x = sarTilt;
 
-        // Hinge bracket bar
-        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.045, 0.08), matTitanium);
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.045, 0.08), matWhiteStrut);
         bracket.position.set(0, 0.015, hz);
         hingeGroup.add(bracket);
 
-        // Torsion spring barrel
         const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.12, 10), matMetal);
         barrel.rotation.x = Math.PI / 2;
         barrel.position.set(0, 0.02, hz);
         hingeGroup.add(barrel);
 
-        // Dual hinge knuckles
         [-0.042, 0.042].forEach((dz) => {
           const knuckle = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.022, 10), matTitanium);
           knuckle.rotation.x = Math.PI / 2;
@@ -1191,134 +1200,188 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
       });
     }
   }
-  // Central SAR deployment yoke attaching panel 0 upward to the bus
-  gSar.add(createStrut(new THREE.Vector3(-0.24, -0.74, 0.62), new THREE.Vector3(-0.34, -0.48, 0.36), 0.024, matTitanium));
-  gSar.add(createStrut(new THREE.Vector3(0.24, -0.74, 0.62), new THREE.Vector3(0.34, -0.48, 0.36), 0.024, matTitanium));
+  // Central SAR deployment yoke attaching panel 0 upward to the taller leaner bus base
+  gSar.add(createStrut(new THREE.Vector3(-0.26, -1.04, 0.62), new THREE.Vector3(-0.34, -0.75, 0.42), 0.022, matWhiteStrut));
+  gSar.add(createStrut(new THREE.Vector3(0.26, -1.04, 0.62), new THREE.Vector3(0.34, -0.75, 0.42), 0.022, matWhiteStrut));
   registerSubsystem('sar', gSar);
 
-  // 02: Dual Solar Array Wings (SADA drives + V-yokes + 4 hinged GaAs panels per side)
+  // 02: Dual Solar Array Wings (5 dark charcoal-blue panels per wing + flared trapezoidal metallic yoke plates)
   const gSolar = new THREE.Group();
+  const yokeShape = new THREE.Shape();
+  yokeShape.moveTo(0, -0.14);
+  yokeShape.lineTo(0.22, -0.16);
+  yokeShape.lineTo(0.62, -0.52);
+  yokeShape.lineTo(0.76, -0.52);
+  yokeShape.lineTo(0.76, 0.52);
+  yokeShape.lineTo(0.62, 0.52);
+  yokeShape.lineTo(0.22, 0.16);
+  yokeShape.lineTo(0, 0.14);
+  yokeShape.closePath();
+  const yokeGeo = new THREE.ExtrudeGeometry(yokeShape, {
+    depth: 0.026,
+    bevelEnabled: true,
+    bevelThickness: 0.004,
+    bevelSize: 0.004,
+    bevelSegments: 1
+  });
+  yokeGeo.center();
+  // Rotate flat into XZ plane (normal facing +Y like solar panels)
+  yokeGeo.rotateX(Math.PI / 2);
+
   [-1, 1].forEach((side) => {
-    // Solar Array Drive Assembly (SADA) root cylinder
-    const sada = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.11, 0.22, 16), matTitanium);
+    // Solar Array Drive Assembly (SADA) root cylinder seated flush on leaner ±0.51 bus walls
+    const sada = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.105, 0.22, 16), matTitanium);
     sada.rotation.z = Math.PI / 2;
-    sada.position.set(side * 0.84, 0.2, -0.2);
+    sada.position.set(side * 0.58, 0.30, -0.18);
     gSolar.add(sada);
 
-    // Central tubular boom
-    const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.68, 10), matMetal);
-    boom.rotation.z = Math.PI / 2;
-    boom.position.set(side * 1.24, 0.2, -0.2);
-    gSolar.add(boom);
+    // Flared trapezoidal metallic grey yoke bracket widening cleanly into panel 0
+    const yokeWrap = new THREE.Group();
+    yokeWrap.position.set(side * 1.00, 0.30, -0.18);
+    yokeWrap.rotation.x = -0.35;
+    const yokePlate = new THREE.Mesh(yokeGeo, matYoke);
+    if (side === -1) yokePlate.rotation.y = Math.PI;
+    yokeWrap.add(yokePlate);
+    gSolar.add(yokeWrap);
 
-    // V-shaped deployment yoke struts
-    const yokeBase = new THREE.Vector3(side * 0.96, 0.2, -0.2);
-    gSolar.add(createStrut(yokeBase, new THREE.Vector3(side * 1.54, 0.25, -0.48), 0.018, matTitanium));
-    gSolar.add(createStrut(yokeBase, new THREE.Vector3(side * 1.54, 0.25, 0.08), 0.018, matTitanium));
+    // Subtle white corner hinge brackets joining yoke plate to panel 0
+    [-0.44, 0.44].forEach((hz) => {
+      const hBracket = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.048, 0.064), matWhiteStrut);
+      hBracket.position.set(side * 1.385, 0.30 + hz * 0.34, -0.18 + hz * 0.94);
+      hBracket.rotation.x = -0.35;
+      gSolar.add(hBracket);
+    });
 
-    for (let i = 0; i < 4; i++) {
-      const px = side * (2.1 + i * 1.2);
-      const py = 0.25 + i * 0.02;
+    for (let i = 0; i < 5; i++) {
+      const px = side * (2.02 + i * 1.31);
+      const py = 0.30 + i * 0.018;
       const pGroup = new THREE.Group();
-      pGroup.position.set(px, py, -0.2);
+      pGroup.position.set(px, py, -0.18);
       pGroup.rotation.x = -0.35;
 
       const p = new THREE.Mesh(
-        new THREE.BoxGeometry(1.15, 0.036, 0.88),
+        new THREE.BoxGeometry(1.24, 0.036, 1.08),
         [matMetal, matMetal, matSolar, matCfrp, matMetal, matMetal]
       );
       pGroup.add(p);
 
-      // Aluminum perimeter trim bar on outer edges
-      const trim = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.044, 0.022), matMetal);
-      trim.position.set(0, 0, -0.44);
+      // Aluminum perimeter trim bars on outer edges
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.044, 0.022), matMetal);
+      trim.position.set(0, 0, -0.54);
       pGroup.add(trim);
       const trim2 = trim.clone();
-      trim2.position.set(0, 0, 0.44);
+      trim2.position.set(0, 0, 0.54);
       pGroup.add(trim2);
 
       gSolar.add(pGroup);
 
-      // Inter-panel hinges
-      if (i < 3) {
-        const hx = side * (2.7 + i * 1.2);
-        const hy = 0.26 + i * 0.02;
-        [-0.28, 0.28].forEach((hz) => {
-          const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.09, 8), matTitanium);
-          pin.rotation.x = Math.PI / 2;
-          pin.position.set(hx, hy + hz * 0.34, -0.2 + hz * 0.94);
-          gSolar.add(pin);
+      // Crisp small white corner hinge brackets across each 0.07 frame gap
+      if (i < 4) {
+        const hx = side * (2.675 + i * 1.31);
+        const hy = 0.309 + i * 0.018;
+        [-0.44, 0.44].forEach((hz) => {
+          const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.052, 0.068), matWhiteStrut);
+          bracket.position.set(hx, hy + hz * 0.34, -0.18 + hz * 0.94);
+          bracket.rotation.x = -0.35;
+          gSolar.add(bracket);
         });
       }
     }
   });
   registerSubsystem('solar', gSolar);
 
-  // 03: PRIMA Service Module (Core Bus with corner longerons, OSR radiator bay & star tracker)
+  // 03: PRIMA Service Module (taller, leaner bus + crisp open white lattice truss tying to SAR support bar)
   const gBus = new THREE.Group();
-  const core = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.05, 1.25), matGold);
+  const core = new THREE.Mesh(new THREE.BoxGeometry(1.02, 1.66, 1.00), matGold);
+  core.position.set(0, 0.08, 0);
   gBus.add(core);
 
   // Aluminum corner longeron rails
   [
-    [-0.775, -0.525],
-    [0.775, -0.525],
-    [-0.775, 0.525],
-    [0.775, 0.525]
-  ].forEach(([cx, cy]) => {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 1.28), matMetal);
-    rail.position.set(cx, cy, 0);
+    [-0.51, -0.50],
+    [0.51, -0.50],
+    [-0.51, 0.50],
+    [0.51, 0.50]
+  ].forEach(([cx, cz]) => {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.69, 0.05), matMetal);
+    rail.position.set(cx, 0.08, cz);
     gBus.add(rail);
   });
 
-  // Black Kapton thermal blanket patch on top-rear & side
-  const topPatch = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.03, 0.54), matBlack);
-  topPatch.position.set(0.32, 0.535, -0.22);
+  // Black Kapton thermal blanket patch on top-rear
+  const topPatch = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.03, 0.42), matBlack);
+  topPatch.position.set(0.20, 0.92, -0.20);
   gBus.add(topPatch);
 
-  // Recessed OSR (Optical Solar Reflector) radiator bay on +Z face
-  const radFrame = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.78, 0.045), matBlack);
-  radFrame.position.set(0, 0.02, 0.635);
+  // Recessed OSR (Optical Solar Reflector) radiator bay on +Z face behind open truss
+  const radFrame = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.96, 0.042), matBlack);
+  radFrame.position.set(0, 0.14, 0.505);
   gBus.add(radFrame);
-  const osrPlate = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.66, 0.022), matOsr);
-  osrPlate.position.set(0, 0.02, 0.658);
+  const osrPlate = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.84, 0.02), matOsr);
+  osrPlate.position.set(0, 0.14, 0.526);
   gBus.add(osrPlate);
 
-  // Radiator louver frame bars
-  [-0.53, 0.53].forEach((lx) => {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.74, 0.035), matMetal);
-    bar.position.set(lx, 0.02, 0.662);
-    gBus.add(bar);
-  });
-
   // Compact star-tracker baffle on upper-left bus corner
-  const stHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.14, 12), matTitanium);
+  const stHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.066, 0.14, 12), matTitanium);
   stHousing.rotation.z = 0.45;
   stHousing.rotation.x = 0.3;
-  stHousing.position.set(-0.62, 0.48, 0.56);
+  stHousing.position.set(-0.40, 0.80, 0.44);
   gBus.add(stHousing);
+
+  // Crisp open white/silver lattice truss framing outer/lower +Z face and tying down into SAR support bar
+  const tZ = 0.565;
+  const tX = 0.46;
+  const tyLevels = [-0.72, -0.10, 0.52];
+  // Vertical truss side rails
+  [-tX, tX].forEach((x) => {
+    gBus.add(createStrut(new THREE.Vector3(x, tyLevels[0], tZ), new THREE.Vector3(x, tyLevels[2], tZ), 0.021, matWhiteStrut));
+  });
+  // Horizontal crossbars
+  tyLevels.forEach((y) => {
+    gBus.add(createStrut(new THREE.Vector3(-tX, y, tZ), new THREE.Vector3(tX, y, tZ), 0.019, matWhiteStrut));
+  });
+  // 2 bays of X-diagonals
+  for (let b = 0; b < 2; b++) {
+    const y0 = tyLevels[b];
+    const y1 = tyLevels[b + 1];
+    gBus.add(createStrut(new THREE.Vector3(-tX, y0, tZ), new THREE.Vector3(tX, y1, tZ), 0.016, matWhiteStrut));
+    gBus.add(createStrut(new THREE.Vector3(tX, y0, tZ), new THREE.Vector3(-tX, y1, tZ), 0.016, matWhiteStrut));
+  }
+  // Horizontal white SAR support bar & diagonal tie-down struts from lower bus corners
+  const sarBarY = -1.04;
+  const sarBarZ = 0.64;
+  gBus.add(createStrut(new THREE.Vector3(-0.92, sarBarY, sarBarZ), new THREE.Vector3(0.92, sarBarY, sarBarZ), 0.022, matWhiteStrut));
+  [-1, 1].forEach((side) => {
+    const bLowFront = new THREE.Vector3(side * tX, -0.72, tZ);
+    const bLowBack = new THREE.Vector3(side * 0.47, -0.72, -0.42);
+    const sarInner = new THREE.Vector3(side * 0.46, sarBarY, sarBarZ);
+    const sarOuter = new THREE.Vector3(side * 0.90, sarBarY, sarBarZ);
+    gBus.add(createStrut(bLowFront, sarInner, 0.020, matWhiteStrut));
+    gBus.add(createStrut(bLowBack, sarInner, 0.018, matWhiteStrut));
+    gBus.add(createStrut(bLowFront, sarOuter, 0.019, matWhiteStrut));
+  });
   registerSubsystem('bus', gBus);
 
-  // 04: Payload Module & Open CFRP Truss
+  // 04: Payload Module & Open CFRP Truss (seated on leaner y = +0.91 bus top)
   const gPayload = new THREE.Group();
-  const basePlate = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.055, 0.96), matCfrp);
-  basePlate.position.set(0, 0.55, 0.05);
+  const basePlate = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.055, 0.84), matCfrp);
+  basePlate.position.set(0, 0.935, 0.04);
   gPayload.add(basePlate);
 
-  const upperDeck = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.88), matCfrp);
-  upperDeck.position.set(0, 0.78, 0.05);
+  const upperDeck = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.05, 0.78), matCfrp);
+  upperDeck.position.set(0, 1.17, 0.04);
   gPayload.add(upperDeck);
 
   // Vertical corner struts + diagonal cross-braces + node collars
   const corners = [
-    [-0.54, -0.36],
-    [0.54, -0.36],
-    [-0.54, 0.46],
-    [0.54, 0.46]
+    [-0.40, -0.32],
+    [0.40, -0.32],
+    [-0.40, 0.38],
+    [0.40, 0.38]
   ];
   corners.forEach(([x, z]) => {
-    const pLow = new THREE.Vector3(x, 0.56, z);
-    const pHigh = new THREE.Vector3(x, 0.78, z);
+    const pLow = new THREE.Vector3(x, 0.945, z);
+    const pHigh = new THREE.Vector3(x, 1.17, z);
     gPayload.add(createStrut(pLow, pHigh, 0.022, matCfrp));
     [pLow, pHigh].forEach((p) => {
       const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.035, 10), matMetal);
@@ -1327,20 +1390,20 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
     });
   });
   // Diagonal braces on front and rear truss faces
-  gPayload.add(createStrut(new THREE.Vector3(-0.54, 0.56, 0.46), new THREE.Vector3(0.54, 0.78, 0.46), 0.015, matCfrp));
-  gPayload.add(createStrut(new THREE.Vector3(0.54, 0.56, -0.36), new THREE.Vector3(-0.54, 0.78, -0.36), 0.015, matCfrp));
+  gPayload.add(createStrut(new THREE.Vector3(-0.40, 0.945, 0.38), new THREE.Vector3(0.40, 1.17, 0.38), 0.015, matCfrp));
+  gPayload.add(createStrut(new THREE.Vector3(0.40, 0.945, -0.32), new THREE.Vector3(-0.40, 1.17, -0.32), 0.015, matCfrp));
 
   // Payload electronics housing wrapped in gold + black Kapton
-  const electronics = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.42, 0.62), matGold);
-  electronics.position.set(0, 1.01, 0.08);
+  const electronics = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.38, 0.54), matGold);
+  electronics.position.set(0, 1.38, 0.05);
   gPayload.add(electronics);
-  const topCap = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.05, 0.64), matBlack);
-  topCap.position.set(0, 1.23, 0.08);
+  const topCap = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.56), matBlack);
+  topCap.position.set(0, 1.58, 0.05);
   gPayload.add(topCap);
 
   // Waveguide feed conduit
-  const conduit = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.46, 10), matMetal);
-  conduit.position.set(0.32, 0.88, 0.44);
+  const conduit = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.44, 10), matMetal);
+  conduit.position.set(0.25, 1.26, 0.36);
   gPayload.add(conduit);
   registerSubsystem('payload', gPayload);
 
@@ -1360,7 +1423,7 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   allMats.push(dishMat);
 
   const dishGroup = new THREE.Group();
-  dishGroup.position.set(-1.26, -0.22, 0.52);
+  dishGroup.position.set(-1.02, -0.24, 0.48);
   dishGroup.rotation.x = Math.PI * 0.68;
   const dish = new THREE.Mesh(dishGeo, dishMat);
   dishGroup.add(dish);
@@ -1376,76 +1439,72 @@ export function initSatellite({ container, sections, onHover, onSelect, onPinsUp
   }
   gComms.add(dishGroup);
 
-  // Dish wall mounting flange & gimbal support boom connecting firmly to the bus wall
+  // Dish wall mounting flange & gimbal support boom connecting firmly to the -0.51 bus wall
   const dishFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.04, 14), matTitanium);
   dishFlange.rotation.z = Math.PI / 2;
-  dishFlange.position.set(-0.78, -0.22, 0.44);
+  dishFlange.position.set(-0.52, -0.24, 0.40);
   gComms.add(dishFlange);
-  gComms.add(createStrut(new THREE.Vector3(-0.78, -0.22, 0.44), new THREE.Vector3(-1.26, -0.22, 0.52), 0.022, matTitanium));
+  gComms.add(createStrut(new THREE.Vector3(-0.52, -0.24, 0.40), new THREE.Vector3(-1.02, -0.24, 0.48), 0.022, matTitanium));
 
-  // Zenith optical laser comms terminal
-  const laserBox = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.34, 0.36), matTitanium);
-  laserBox.position.set(-0.62, 0.92, -0.25);
+  // Zenith optical laser comms terminal seated on the taller payload shoulder
+  const laserBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.30, 0.32), matTitanium);
+  laserBox.position.set(-0.52, 1.32, -0.20);
   gComms.add(laserBox);
 
-  const gimbalRing = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.018, 10, 24), matMetal);
+  const gimbalRing = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.018, 10, 24), matMetal);
   gimbalRing.rotation.x = Math.PI / 2;
-  gimbalRing.position.set(-0.62, 1.09, -0.25);
+  gimbalRing.position.set(-0.52, 1.47, -0.20);
   gComms.add(gimbalRing);
 
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.14, 20), matBlack);
-  barrel.position.set(-0.62, 1.15, -0.25);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.14, 20), matBlack);
+  barrel.position.set(-0.52, 1.53, -0.20);
   gComms.add(barrel);
 
-  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.102, 0.102, 0.04, 20), matLens);
-  lens.position.set(-0.62, 1.21, -0.25);
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.094, 0.094, 0.04, 20), matLens);
+  lens.position.set(-0.52, 1.59, -0.20);
   gComms.add(lens);
 
   // Sunshade baffle rim
-  const baffle = new THREE.Mesh(new THREE.CylinderGeometry(0.132, 0.128, 0.06, 20, 1, true), matTitanium);
-  baffle.position.set(-0.62, 1.24, -0.25);
+  const baffle = new THREE.Mesh(new THREE.CylinderGeometry(0.122, 0.118, 0.06, 20, 1, true), matTitanium);
+  baffle.position.set(-0.52, 1.62, -0.20);
   gComms.add(baffle);
   registerSubsystem('comms', gComms);
 
-  // 06: Propulsion Module (launch adapter ring, spherical hydrazine tank, pressurant & RCS thrusters)
+  // 06: Propulsion Module (flush on +0.51 bus wall)
   const gProp = new THREE.Group();
-  // Launch adapter ring + clamp collar flange
-  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.47, 0.28, 28), matMetal);
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.43, 0.28, 28), matMetal);
   ring.rotation.z = Math.PI / 2;
-  ring.position.set(0.95, 0.0, 0.0);
+  ring.position.set(0.69, 0.04, 0.0);
   gProp.add(ring);
 
-  const flange = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.026, 10, 28), matTitanium);
+  const flange = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.025, 10, 28), matTitanium);
   flange.rotation.y = Math.PI / 2;
-  flange.position.set(1.08, 0.0, 0.0);
+  flange.position.set(0.82, 0.04, 0.0);
   gProp.add(flange);
 
-  // Spherical brushed titanium hydrazine tank + equatorial weld seam
-  const tank = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), matTitanium);
-  tank.position.set(1.32, 0.0, 0.0);
+  const tank = new THREE.Mesh(new THREE.SphereGeometry(0.30, 24, 24), matTitanium);
+  tank.position.set(1.04, 0.04, 0.0);
   gProp.add(tank);
 
-  const weldSeam = new THREE.Mesh(new THREE.TorusGeometry(0.322, 0.011, 8, 28), matMetal);
+  const weldSeam = new THREE.Mesh(new THREE.TorusGeometry(0.302, 0.011, 8, 28), matMetal);
   weldSeam.rotation.y = Math.PI / 2;
-  weldSeam.position.set(1.32, 0.0, 0.0);
+  weldSeam.position.set(1.04, 0.04, 0.0);
   gProp.add(weldSeam);
 
-  // Auxiliary pressurant sphere
-  const pressTank = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), matMetal);
-  pressTank.position.set(1.18, 0.24, -0.22);
+  const pressTank = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 16), matMetal);
+  pressTank.position.set(0.90, 0.26, -0.20);
   gProp.add(pressTank);
 
-  // 4 tank mounting struts & 4 aft RCS thruster nozzles
   [
-    [0.24, 0.24],
-    [0.24, -0.24],
-    [-0.24, 0.24],
-    [-0.24, -0.24]
+    [0.22, 0.22],
+    [0.22, -0.22],
+    [-0.22, 0.22],
+    [-0.22, -0.22]
   ].forEach(([dy, dz]) => {
-    gProp.add(createStrut(new THREE.Vector3(0.92, dy * 1.4, dz * 1.4), new THREE.Vector3(1.26, dy * 0.85, dz * 0.85), 0.014, matMetal, 6));
-    const nozzle = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.11, 12), matNozzle);
+    gProp.add(createStrut(new THREE.Vector3(0.65, 0.04 + dy * 1.4, dz * 1.4), new THREE.Vector3(0.98, 0.04 + dy * 0.85, dz * 0.85), 0.014, matMetal, 6));
+    const nozzle = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.105, 12), matNozzle);
     nozzle.rotation.z = -Math.PI / 2;
-    nozzle.position.set(1.56, dy * 0.9, dz * 0.9);
+    nozzle.position.set(1.27, 0.04 + dy * 0.9, dz * 0.9);
     gProp.add(nozzle);
   });
   registerSubsystem('propulsion', gProp);

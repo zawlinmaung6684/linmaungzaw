@@ -147,6 +147,14 @@ function renderDossier(sec) {
     ${blocksHtml}
   `;
 
+  const dossierEl = document.getElementById('dossier');
+  const resetScroll = () => {
+    if (dossierEl) dossierEl.scrollTop = 0;
+    content.scrollTop = 0;
+  };
+  resetScroll();
+  requestAnimationFrame(resetScroll);
+
   content.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.onclick = () => {
       navigator.clipboard?.writeText(btn.dataset.copy)?.catch(() => {});
@@ -299,6 +307,30 @@ window.addEventListener('keydown', (e) => {
     selectSubsystem(PORTFOLIO_SECTIONS[nextIdx].id);
   }
 });
+
+// Mobile-only desktop recommendation notice (dismissible per session)
+const mobileHint = document.getElementById('mobile-hint');
+const mobileHintClose = document.getElementById('btn-close-mobile-hint');
+if (mobileHint && mobileHintClose) {
+  let dismissed = false;
+  try {
+    dismissed = sessionStorage.getItem('desktopHintDismissed') === '1';
+  } catch (_) {}
+
+  if (dismissed) {
+    mobileHint.style.display = 'none';
+  } else {
+    mobileHintClose.onclick = () => {
+      mobileHint.classList.add('dismissed');
+      try {
+        sessionStorage.setItem('desktopHintDismissed', '1');
+      } catch (_) {}
+      setTimeout(() => {
+        mobileHint.style.display = 'none';
+      }, 280);
+    };
+  }
+}
 
 // Hash check on load
 const initHash = window.location.hash.replace('#', '');

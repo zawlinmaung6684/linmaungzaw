@@ -31,7 +31,7 @@ export const PORTFOLIO_SECTIONS = [
     short: 'About',
     hash: 'about',
     title: 'About & Mission Focus',
-    subtitle: "Hi, I'm Zaw. I'm a final-year Environmental Data Science student from Myanmar, currently based in Prague, and I work with satellite imagery to understand how our environment is changing.",
+    subtitle: "Hi, I'm Lin. I'm a final-year Environmental Data Science student from Myanmar, currently based in Prague, and I work with satellite imagery to understand how our environment is changing.",
     explodeVec: new THREE.Vector3(0, 0.25, -0.9),
     camOffset: new THREE.Vector3(0.4, 3.8, 6.2),
     blocks: [
